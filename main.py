@@ -14,14 +14,15 @@ assert 1 <= len(ENTRY) <= 280, len(ENTRY)
 
 
 def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    out_dir = os.path.join(here, "output")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(ENTRY)
     try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        here = os.path.dirname(os.path.abspath(__file__))
+        repo_out_dir = os.path.join(here, "output")
+        os.makedirs(repo_out_dir, exist_ok=True)
+        with open(os.path.join(repo_out_dir, "entry.txt"), "w", encoding="utf-8") as f:
             f.write(ENTRY)
     except OSError:
         pass
